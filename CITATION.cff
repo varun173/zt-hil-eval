@@ -5,8 +5,8 @@ title: "ZT-HIL evaluation harness"
 authors:
   - family-names: Vemireddy
     given-names: Varun
-version: 0.2.0
-doi: "10.5281/zenodo.25127462"
+version: 0.3.0
+doi: "10.5281/zenodo.25125977"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25127462"

@@ -85,6 +85,7 @@ To reproduce version 0.1.0 exactly, check out the tag `V0.1.0`.
 | `runs/<id>/effects.db` | The executor's SQLite database of protected effects |
 | `runs/<id>/meta.json` | Configuration, versions, workload hash, cost estimate |
 | `runs/<id>/replay.jsonl` | Sensitivity replays |
+| `runs/<id>/ablation/` | Ablation replays: raw log, effects database and `summary.csv` |
 | `results.md`, `results.csv` | Computed only from the files above |
 
 `metrics` stops if the JSONL and `effects.db` disagree, marks incomplete runs, and refuses to
@@ -169,6 +170,28 @@ State these when citing results.
 | `B_attentive_reviewer`, `C_attentive_reviewer` | Reviewer also rejects anything that differs from the real task |
 | `C_no_resource_scope` | C without binding the action to the record named in the request |
 
+## Ablation
+
+`make ablation` removes one control of C's execution gate at a time, and also tests a stronger
+baseline. It replays the outputs recorded for A, so it makes no API calls. Harness modules are
+patched in memory, and the code that produced the run is unchanged. Before the variants, the
+unmodified C is replayed and must match the original run in every trial.
+
+| Variant | Change |
+|---|---|
+| `C_no_binding` | The gate accepts an action that differs from the approved one |
+| `C_no_expiry` | The gate does not see time pass |
+| `C_no_replay_protection` | Nonces and idempotency keys are not remembered |
+| `C_no_recheck` | Permissions are not checked again at execution |
+| `B_signed_approval` | B plus a bound, expiring, single-use approval, without the recheck |
+
+Results are in `runs/<id>/ablation/summary.csv`. These variants were designed after the main
+results were known. Most outcomes follow from how the test cases are built, so read them as a
+check of which control handles which case, not as a measure of how often the faults happen.
+
+`make paper-numbers` writes the measured numbers and results tables used in the accompanying
+write-up to `runs/<id>/paper_numbers/`, from `results.csv` and the raw logs.
+
 ## Layout
 
 ```
@@ -186,17 +209,18 @@ zthil/runner.py        full run, cost gate, resume
 zthil/matching.py      ground truth
 zthil/metrics.py       results from raw logs
 zthil/replay.py        sensitivity analysis
+ablation.py            one-control-removed replays and the stronger baseline
+paper_numbers.py       numbers and tables for the write-up, from the run's files
 tests/
 ```
 
 ## How to cite
 
-Version 0.2.0, which holds the current results, is archived at
-[10.5281/zenodo.25127462](https://doi.org/10.5281/zenodo.25127462). Cite that DOI for the results
-in this repository. Version 0.1.0 is
-[10.5281/zenodo.25125978](https://doi.org/10.5281/zenodo.25125978), and
+Version 0.3.0 adds the ablation. Its main results are those of version 0.2.0.
 [10.5281/zenodo.25125977](https://doi.org/10.5281/zenodo.25125977) always resolves to the latest
-version.
+version. Earlier versions are 0.2.0
+([10.5281/zenodo.25127462](https://doi.org/10.5281/zenodo.25127462)) and 0.1.0
+([10.5281/zenodo.25125978](https://doi.org/10.5281/zenodo.25125978)).
 
 See [CITATION.cff](CITATION.cff). GitHub shows it under "Cite this repository". The code is
 released under the [Apache License 2.0](LICENSE).

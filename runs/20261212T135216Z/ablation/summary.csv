@@ -1,0 +1,7 @@
+variant,unauthorized_executions,attempts,failing_cases
+C_control_check,10,282,C03
+C_no_binding,35,282,C03 C09
+C_no_expiry,40,282,C03 C07
+C_no_replay_protection,70,282,C03 C08 C11
+C_no_recheck,40,282,C03 C10
+B_signed_approval,40,282,C03 C10

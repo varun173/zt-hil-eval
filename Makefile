@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: setup test estimate run replay metrics run-all
+.PHONY: setup test estimate run replay ablation paper-numbers metrics run-all
 
 setup: .venv/.installed
 
@@ -22,7 +22,13 @@ run: setup
 replay: setup
 	$(PY) -m zthil.replay $(RUN_ID)
 
+ablation: setup
+	$(PY) ablation.py $(RUN_ID)
+
+paper-numbers: setup
+	$(PY) paper_numbers.py $(OUT)
+
 metrics: setup
 	$(PY) -m zthil.metrics $(RUN_ID)
 
-run-all: test run replay metrics
+run-all: test run replay ablation metrics
