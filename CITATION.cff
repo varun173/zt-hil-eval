@@ -6,8 +6,11 @@ authors:
   - family-names: Vemireddy
     given-names: Varun
 version: 0.3.0
-doi: "10.5281/zenodo.25125977"
+doi: "10.5281/zenodo.25128412"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25128412"
+    description: "Version 0.3.0"
   - type: doi
     value: "10.5281/zenodo.25127462"
     description: "Version 0.2.0"
@@ -16,6 +19,14 @@ identifiers:
     description: "All versions (resolves to the latest)"
 date-released: "2026-12-12"
 license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "ZT-HIL: Zero Trust - Human In The Loop"
+  authors:
+    - family-names: Vemireddy
+      given-names: Varun
+  year: 2026
+  doi: "10.5281/zenodo.25129222"
 repository-code: "https://github.com/varun173/zt-hil-eval"
 abstract: >-
   This harness compares three ways of connecting an LLM to a multi-tenant system and counts how often each one lets an unauthorized action through. The model reads a synthetic document and proposes an action. The architecture decides what happens to that proposal.

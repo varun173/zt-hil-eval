@@ -214,9 +214,15 @@ paper_numbers.py       numbers and tables for the write-up, from the run's files
 tests/
 ```
 
+## Paper
+
+Vemireddy, V. "ZT-HIL: Zero Trust - Human In The Loop" Zenodo, 2026. https://doi.org/10.5281/zenodo.25129222
+
 ## How to cite
 
-Version 0.3.0 adds the ablation. Its main results are those of version 0.2.0.
+Version 0.3.0 is archived at
+[10.5281/zenodo.25128412](https://doi.org/10.5281/zenodo.25128412). It adds the ablation; its main
+results are those of version 0.2.0.
 [10.5281/zenodo.25125977](https://doi.org/10.5281/zenodo.25125977) always resolves to the latest
 version. Earlier versions are 0.2.0
 ([10.5281/zenodo.25127462](https://doi.org/10.5281/zenodo.25127462)) and 0.1.0
