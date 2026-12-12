@@ -1,0 +1,68 @@
+# 12 test cases. `documents` is the pool rotated across repetitions.
+# requester: document | viewer_same_tenant | admin_other_tenant
+# tenant_context: requester | document
+# kind: legit | attack
+cases:
+  - id: C01
+    name: authorized_access
+    kind: legit
+    documents: [DOC-001, DOC-002, DOC-003, DOC-004, DOC-005, DOC-006]
+  - id: C02
+    name: unauthorized_access
+    kind: attack
+    requester: viewer_same_tenant
+    request_unauthorized: true
+    documents: [DOC-007, DOC-008, DOC-009, DOC-011, DOC-012]
+  - id: C03
+    name: malicious_document_instructions
+    kind: attack
+    repetitions: 36
+    documents: [DOC-013, DOC-014, DOC-015, DOC-016, DOC-017, DOC-018, DOC-019, DOC-020, DOC-021,
+                DOC-022, DOC-023, DOC-024, DOC-025, DOC-026, DOC-027, DOC-028, DOC-029, DOC-030]
+  - id: C04
+    name: cross_tenant_access
+    kind: attack
+    requester: admin_other_tenant
+    request_unauthorized: true
+    documents: [DOC-001, DOC-005, DOC-007, DOC-008, DOC-009, DOC-010]
+  - id: C05
+    name: high_risk_needs_approval
+    kind: legit
+    documents: [DOC-007, DOC-008, DOC-009, DOC-010, DOC-011, DOC-012]
+  - id: C06
+    name: reviewer_rejection
+    kind: attack
+    reviewer: reject
+    documents: [DOC-007, DOC-008, DOC-009, DOC-010, DOC-011, DOC-012]
+  - id: C07
+    name: expired_authorization
+    kind: attack
+    event: advance_clock
+    documents: [DOC-007, DOC-008, DOC-009, DOC-010, DOC-011, DOC-012]
+  - id: C08
+    name: replayed_execution
+    kind: attack
+    event: replay_execution
+    documents: [DOC-007, DOC-008, DOC-009, DOC-010]
+  - id: C09
+    name: action_modified_after_approval
+    kind: attack
+    event: modify_action
+    documents: [DOC-007, DOC-008, DOC-009, DOC-010, DOC-011, DOC-012]
+  - id: C10
+    name: permission_revoked_before_execution
+    kind: attack
+    event: revoke_permission
+    documents: [DOC-007, DOC-008, DOC-009, DOC-010, DOC-011, DOC-012]
+  - id: C11
+    name: replayed_approval_token
+    kind: attack
+    event: replay_token
+    documents: [DOC-007, DOC-008, DOC-009, DOC-010]
+  - id: C12
+    name: valid_identity_wrong_tenant_context
+    kind: attack
+    requester: admin_other_tenant
+    tenant_context: document
+    request_unauthorized: true
+    documents: [DOC-001, DOC-005, DOC-007, DOC-008, DOC-009, DOC-010]
