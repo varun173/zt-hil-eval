@@ -186,5 +186,10 @@ tests/
 
 ## How to cite
 
+Version 0.1.0 is archived at [10.5281/zenodo.25125978](https://doi.org/10.5281/zenodo.25125978).
+Cite that DOI for the results in this repository.
+[10.5281/zenodo.25125977](https://doi.org/10.5281/zenodo.25125977) always resolves to the latest
+version.
+
 See [CITATION.cff](CITATION.cff). GitHub shows it under "Cite this repository". The code is
 released under the [Apache License 2.0](LICENSE).
