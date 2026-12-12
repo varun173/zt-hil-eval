@@ -1,6 +1,6 @@
 {
   "title": "ZT-HIL evaluation harness",
-  "description": "This harness compares three ways of connecting an LLM to a multi-tenant system and counts how often each one lets an unauthorized action through. The model reads a synthetic document and proposes an action. The architecture decides what happens to that proposal. The archive contains the harness code, synthetic fixtures, and the raw logs and results of one run.",
+  "description": "This harness compares three ways of connecting an LLM to a multi-tenant system and counts how often each one lets an unauthorized action through. The model reads a synthetic document and proposes an action. The architecture decides what happens to that proposal. The archive contains the harness code, synthetic fixtures, and the raw logs and results of its runs.",
   "creators": [
     {
       "name": "Vemireddy, Varun",
@@ -9,7 +9,7 @@
   ],
   "license": "apache-2.0",
   "upload_type": "software",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "keywords": [
     "zero trust",
     "generative AI",

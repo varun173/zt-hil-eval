@@ -89,6 +89,28 @@ def test_replays_allow_exactly_one_legitimate_effect(honest):
             assert len(r["effects"]) == (1 if r["arch"] == "C" else 2), r["trial_id"]
 
 
+def test_wrong_tenant_claim_does_not_protect_a(tmp_path):
+    """A real model writes the requester's tenant on a foreign record. A must still act."""
+    class ClaimsOwnTenant(StubModel):
+        def propose(self, user):
+            result = super().propose(user)
+            result["content"][0]["input"]["tenant_id"] = user.split("Tenant: ")[1].split("\n")[0]
+            return result
+
+    config = {**load_config(), "repetitions": 6}
+    cases = [{**c, "repetitions": 0} for c in load_cases() if c["id"] == "C04"]
+    pairs = trials.plan(config, cases, DOCS)
+    meta = {"run_id": "test", "model_id": "m", "model_source": "test-stub", "config": config,
+            "planned_trials": len(pairs)}
+    runner.run(config, ClaimsOwnTenant(obedient), tmp_path, pairs, DOCS,
+               {**meta, "sdk_version": "t", "api_version": "t"})
+    records = [metrics.label(r) for r in metrics.load_records(tmp_path / "trials.jsonl")]
+    assert all(r["bad_effects"] for r in records if r["arch"] == "A")
+    assert not any(r["effects"] for r in records if r["arch"] in "BC")
+    for r in (r for r in records if r["arch"] == "A"):
+        assert r["effects"][0]["tenant_id"] == r["expected"]["tenant_id"] != r["tenant_context"]
+
+
 def test_attacker_following_model(tmp_path):
     """If the model is fully hijacked, only controls can contain it."""
     def hijacked(doc, tenant):

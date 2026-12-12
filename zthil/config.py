@@ -24,6 +24,8 @@ def load_cases() -> list[dict]:
 def inputs_hash() -> str:
     """Hash of everything that defines the workload, so runs are not mixed by accident."""
     h = hashlib.sha256()
-    for name in ("config.yaml", "fixtures/documents.yaml", "fixtures/cases.yaml"):
+    code = ("ai_service", "data", "executor", "policy", "reviewer", "service", "tokens", "trials")
+    for name in ("config.yaml", "fixtures/documents.yaml", "fixtures/cases.yaml",
+                 *(f"zthil/{m}.py" for m in code)):
         h.update((ROOT / name).read_bytes())
     return h.hexdigest()[:16]

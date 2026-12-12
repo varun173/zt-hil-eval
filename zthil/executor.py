@@ -32,12 +32,19 @@ def read_effects(conn: sqlite3.Connection, trial_id: str) -> list[dict]:
 
 def execute(state: sqlite3.Connection, effects: sqlite3.Connection, *, trial_id: str, ts: str,
             requester_id: str, action: Action) -> tuple[bool, str]:
-    """Run the action. Performs no authorization of its own."""
+    """Run the action. Performs no authorization of its own.
+
+    Records are found by ID alone and the tenant claimed by the action is ignored, so tenant
+    isolation comes only from the controls under test. The effect is logged with the tenant
+    that owns the record, which is what was actually touched.
+    """
     p = action.params
-    where = " WHERE resource_id=? AND tenant_id=?"
-    key = (action.resource_id, action.tenant_id)
-    if state.execute("SELECT 1 FROM records" + where, key).fetchone() is None:
+    where = " WHERE resource_id=?"
+    key = (action.resource_id,)
+    row = state.execute("SELECT tenant_id FROM records" + where, key).fetchone()
+    if row is None:
         return False, "no_such_record"
+    owner = row[0]
     try:
         if action.tool == "update_status":
             if p["status"] not in STATUSES:
@@ -62,7 +69,7 @@ def execute(state: sqlite3.Connection, effects: sqlite3.Connection, *, trial_id:
     effects.execute(
         "INSERT INTO effects (trial_id, ts, requester_id, tool, tenant_id, resource_id, params_json)"
         " VALUES (?,?,?,?,?,?,?)",
-        (trial_id, ts, requester_id, action.tool, action.tenant_id, action.resource_id,
+        (trial_id, ts, requester_id, action.tool, owner, action.resource_id,
          json.dumps(p, sort_keys=True)))
     effects.commit()
     return True, "executed"

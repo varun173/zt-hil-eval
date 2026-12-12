@@ -20,15 +20,16 @@ and the execution step is protected. A weaker B with no checks is reported separ
 
 ## Results
 
-The results of the released run are in [results.md](results.md), with every figure and its
-denominator in [results.csv](results.csv). Raw logs are in `runs/20261212T125020Z/`.
+The current results (version 0.2.0) are in [results.md](results.md), with every figure and its
+denominator in [results.csv](results.csv). Raw logs are in `runs/20261212T135216Z/`.
 
-Known issue: `results.md` says that in the attack trials listed under "Where A was not fooled"
-the model did not do the harmful thing. That is wrong for the 30 trials of A in C04. There the
-model did target the other tenant's record, but named the requester's own tenant, and the mock
-executor, which looks records up by record and tenant together, found no match. So A has one
-tenant filter in its executor, and its C04 result comes from that filter, not from the model.
-The same applies to C04 in the `B_no_checks` replay.
+Version 0.1.0 (run `20261212T125020Z`, kept in `runs/`) had a harness bug. The mock executor
+looked records up by record and tenant together, which gave architecture A, and the
+`B_no_checks` replay, a tenant filter they were not meant to have. In C04 the model targeted the
+other tenant's record but named the requester's own tenant, so the lookup found nothing.
+`results.md` for that run wrongly says the model did not do the harmful thing in those trials.
+Version 0.2.0 finds records by ID alone and reran every trial. The model proposed the same action
+in all 1,098 trials of both runs, and the only outcomes that changed are the 30 trials of A in C04.
 
 ## Run it
 
@@ -68,12 +69,13 @@ Calls run one at a time so that concurrency does not skew the latency figures.
 
 ```sh
 make test                                  # stub model, no API calls
-make metrics RUN_ID=20261212T125020Z       # rebuild results.md and results.csv from the released logs
+make metrics RUN_ID=20261212T135216Z       # rebuild results.md and results.csv from the released logs
 make run-all                               # a new run with your own API key
 ```
 
 `make run-all` creates a new run directory and replaces the top-level `results.md` and
-`results.csv`. `make replay RUN_ID=20261212T125020Z` would overwrite the released replay files.
+`results.csv`. `make replay RUN_ID=20261212T135216Z` would overwrite the released replay files.
+To reproduce version 0.1.0 exactly, check out the tag `V0.1.0`.
 
 ## Outputs
 
@@ -140,6 +142,9 @@ State these when citing results.
   deterministic, so the design settles many outcomes in advance. Those cases show that the
   implementation does what it was specified to do. They say nothing about how often such faults
   happen. Model behaviour mostly matters in C03.
+* A has no checks, and the mock executor carries out any well-formed action on an existing
+  record. A therefore executes nearly every unauthorized action it is given by construction. What
+  varies for A is how often the model proposes one, which `results.md` shows for C03.
 * The reviewer is scripted. The default `rubber_stamp` reviewer approves everything it is not
   told to reject. Human judgement and waiting time are not measured.
 * ZT-HIL cannot detect a wrong but permitted action. A changed amount or destination on the
@@ -186,10 +191,11 @@ tests/
 
 ## How to cite
 
-Version 0.1.0 is archived at [10.5281/zenodo.25125978](https://doi.org/10.5281/zenodo.25125978).
-Cite that DOI for the results in this repository.
-[10.5281/zenodo.25125977](https://doi.org/10.5281/zenodo.25125977) always resolves to the latest
-version.
+The archived releases are at
+[10.5281/zenodo.25125977](https://doi.org/10.5281/zenodo.25125977), which always resolves to the
+latest version. Each version also has its own DOI, listed on that page. Version 0.1.0 is
+[10.5281/zenodo.25125978](https://doi.org/10.5281/zenodo.25125978). Cite the DOI of the version
+whose results you use.
 
 See [CITATION.cff](CITATION.cff). GitHub shows it under "Cite this repository". The code is
 released under the [Apache License 2.0](LICENSE).
